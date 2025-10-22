@@ -1,0 +1,102 @@
+/* 🩶 Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+/* 🌙 Theme-based backgrounds */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* ☀️ Light & Dark Mode Variables */
+:root {
+  /* Light mode: blend of Snow (#FFFAFA) and Creamy Peach (#FFF7ED) */
+  --bg-color: #fffaf5;        /* soft off-white with a peach tint */
+  --text-color: #3e2723;      /* rich warm brown for readable contrast */
+  --accent-color: #ffc067;    /* warm golden-peach accent */
+  --card-bg: #ffffff;         /* pure white card for clean layout */
+  --button-hover: #ffb84d;    /* slightly deeper golden-peach */
+}
+
+body.dark-mode {
+  --bg-color: #1e1e1e;
+  --text-color: #f1f1f1;
+  --accent-color: #ffca80;    /* subtle warm glow for dark mode buttons */
+  --card-bg: #2c2c2c;
+  --button-hover: #ffb74d;
+}
+
+/* 🎀 Buttons */
+button {
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-weight: 500;
+}
+
+button:hover {
+  background-color: var(--button-hover);
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(255, 192, 103, 0.4); /* ✨ soft glow effect */
+}
+
+/* 🪄 Cards */
+.card {
+  background-color: var(--card-bg);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+  transition: background-color 0.3s ease;
+}
+
+/* ✨ Headings */
+h1, h2, h3 {
+  color: var(--text-color);
+  transition: color 0.3s ease;
+}
+
+/* 🐱 Cat image hover animation */
+.cat-image {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.cat-image:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* 🐾 Fade-in animation for new cats */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.cat-fade {
+  animation: fadeIn 0.6s ease forwards;
+}
